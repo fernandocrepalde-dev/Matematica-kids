@@ -1,0 +1,1842 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Math Kids — Aventura da Matemática</title>
+
+<style>
+:root{
+  --azul:#5865d8;
+  --roxo:#8d5cf6;
+  --verde:#25a866;
+  --amarelo:#f4b400;
+  --vermelho:#e85c70;
+  --laranja:#f4883f;
+  --rosa:#e967a5;
+  --texto:#26313a;
+  --cinza:#68737d;
+  --borda:#e3e6f0;
+  --branco:#fff;
+  --sombra:0 8px 24px #424b941f;
+  --raio:20px;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+  min-height:100vh;
+  font-family:Arial,Helvetica,sans-serif;
+  color:var(--texto);
+  background:linear-gradient(-45deg,#e8edff,#fff0f7,#eafff3,#eef0ff);
+  background-size:400% 400%;
+  animation:fundo 18s ease infinite;
+}
+
+@keyframes fundo{
+  0%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+  100%{background-position:0% 50%}
+}
+
+button,input,select{font:inherit}
+button{cursor:pointer}
+
+#app{
+  max-width:980px;
+  min-height:100vh;
+  margin:auto;
+  padding:12px;
+}
+
+header{text-align:center;padding:14px 5px}
+
+.logo{
+  color:var(--azul);
+  font-size:clamp(1.8rem,5vw,2.6rem);
+  font-weight:900;
+}
+
+.subtitulo{color:var(--cinza);margin-top:4px}
+
+.tela{display:none;animation:entrada .25s ease}
+.tela.ativa{display:block}
+
+@keyframes entrada{
+  from{opacity:0;transform:translateY(10px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+.cartao{
+  background:var(--branco);
+  border-radius:var(--raio);
+  box-shadow:var(--sombra);
+  padding:22px;
+  margin:14px 0;
+}
+
+h2,h3{text-align:center;margin-bottom:14px}
+p{line-height:1.5}
+
+.botao{
+  width:100%;
+  border:0;
+  border-radius:50px;
+  padding:14px 18px;
+  margin:6px 0;
+  color:#fff;
+  background:linear-gradient(135deg,var(--azul),var(--roxo));
+  font-weight:bold;
+  box-shadow:0 4px 12px #5554;
+  transition:.2s;
+}
+
+.botao:hover{transform:translateY(-2px);filter:brightness(1.05)}
+.botao:disabled{opacity:.45;cursor:not-allowed}
+.botao.verde{background:linear-gradient(135deg,#20a65c,#69db8a)}
+.botao.amarelo{background:linear-gradient(135deg,#f4b400,#ffd65b);color:#483800}
+.botao.vermelho{background:linear-gradient(135deg,#d94e67,#f28b9c)}
+.botao.contorno{
+  background:#fff;
+  color:var(--azul);
+  border:2px solid var(--azul);
+  box-shadow:none;
+}
+.botao.pequeno{
+  width:auto;
+  padding:9px 14px;
+  font-size:.85rem;
+}
+
+/* CAPA INICIAL */
+
+.capa{
+  position:relative;
+  text-align:center;
+  padding:34px 20px 26px;
+  border-radius:26px;
+  overflow:hidden;
+  background:linear-gradient(135deg,#5865d8,#8d5cf6 55%,#e967a5);
+  box-shadow:0 16px 40px #5865d855;
+  margin-bottom:16px;
+}
+
+.capa::before,.capa::after{
+  content:"";
+  position:absolute;
+  border-radius:50%;
+  background:#ffffff22;
+}
+
+.capa::before{width:180px;height:180px;top:-60px;left:-60px}
+.capa::after{width:140px;height:140px;bottom:-50px;right:-40px}
+
+.capa .mascote{
+  font-size:clamp(4.5rem,16vw,6.5rem);
+  animation:pular 2.2s infinite;
+  filter:drop-shadow(0 8px 14px #0003);
+}
+
+@keyframes pular{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-12px)}
+}
+
+.capa h1{
+  color:#fff;
+  font-size:clamp(1.7rem,6vw,2.4rem);
+  font-weight:900;
+  margin-top:6px;
+  text-shadow:0 3px 10px #0003;
+}
+
+.capa p{
+  color:#eef0ff;
+  font-weight:600;
+}
+
+.faixa-recursos{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:8px;
+  margin-top:16px;
+}
+
+.faixa-recursos span{
+  background:#ffffff2a;
+  color:#fff;
+  padding:6px 12px;
+  border-radius:30px;
+  font-size:.78rem;
+  font-weight:bold;
+  backdrop-filter:blur(2px);
+}
+
+/* OPERAÇÕES NA CAPA */
+
+.operacoes-capa{
+  margin:18px 0;
+  padding:20px;
+  border-radius:24px;
+  background:rgba(255,255,255,.88);
+  border:2px solid rgba(255,255,255,.9);
+  box-shadow:0 10px 30px rgba(66,75,148,.13);
+}
+
+.titulo-operacoes-capa{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  margin-bottom:16px;
+}
+
+.titulo-operacoes-capa > span{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:48px;
+  height:48px;
+  border-radius:16px;
+  background:linear-gradient(135deg,#5865d8,#8d5cf6);
+  color:#fff;
+  font-size:1.7rem;
+  flex-shrink:0;
+}
+
+.titulo-operacoes-capa h2{
+  margin:0;
+  text-align:left;
+  color:#27313a;
+  font-size:1.2rem;
+}
+
+.titulo-operacoes-capa p{
+  color:#68737d;
+  font-size:.86rem;
+  margin-top:3px;
+}
+
+.grade-operacoes-capa{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:12px;
+}
+
+.operacao-capa{
+  min-height:145px;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:4px;
+  border:0;
+  border-radius:20px;
+  color:#fff;
+  box-shadow:0 8px 17px rgba(50,55,120,.16);
+  transition:transform .2s,box-shadow .2s,filter .2s;
+}
+
+.operacao-capa:hover{
+  transform:translateY(-5px) scale(1.02);
+  filter:brightness(1.06);
+  box-shadow:0 13px 24px rgba(50,55,120,.23);
+}
+
+.operacao-capa:active{transform:scale(.97)}
+
+.operacao-capa.adicao{background:linear-gradient(145deg,#16a765,#62d98c)}
+.operacao-capa.subtracao{background:linear-gradient(145deg,#5865d8,#8d5cf6)}
+.operacao-capa.multiplicacao{background:linear-gradient(145deg,#f0782f,#ffb36d)}
+.operacao-capa.divisao{background:linear-gradient(145deg,#df579a,#f3a4c9)}
+
+.simbolo-operacao{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:58px;
+  height:58px;
+  border-radius:50%;
+  background:rgba(255,255,255,.24);
+  border:2px solid rgba(255,255,255,.5);
+  font-size:2.8rem;
+  font-weight:900;
+  line-height:1;
+}
+
+.operacao-capa strong{margin-top:5px;font-size:1rem}
+.operacao-capa small{opacity:.9;font-size:.74rem}
+
+.botao-desafio-capa{
+  width:100%;
+  margin-top:14px;
+  padding:13px 16px;
+  border:2px dashed #8d5cf6;
+  border-radius:16px;
+  color:#5865d8;
+  background:#f5f2ff;
+  font-weight:900;
+  transition:.2s;
+}
+
+.botao-desafio-capa:hover{
+  background:#ebe5ff;
+  transform:translateY(-2px);
+}
+
+@media(max-width:700px){
+  .grade-operacoes-capa{grid-template-columns:repeat(2,1fr)}
+  .operacao-capa{min-height:130px}
+}
+
+@media(max-width:380px){
+  .operacoes-capa{padding:14px}
+  .operacao-capa{min-height:120px}
+  .simbolo-operacao{width:50px;height:50px;font-size:2.3rem}
+}
+
+.topo{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-bottom:14px;
+}
+
+.topo h2{font-size:1.2rem;margin:0}
+
+.grade{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(140px,1fr));
+  gap:12px;
+}
+
+.card-op,.perfil,.tabuada,.missao{
+  border:3px solid var(--borda);
+  border-radius:var(--raio);
+  background:#fff;
+  padding:17px;
+  text-align:center;
+  box-shadow:var(--sombra);
+  transition:.2s;
+  cursor:pointer;
+}
+
+.card-op:hover,.perfil:hover,.perfil.selecionado,
+.tabuada:hover,.missao:hover{
+  border-color:var(--azul);
+  transform:translateY(-3px);
+}
+
+.icone{
+  display:block;
+  font-size:2.5rem;
+  margin-bottom:8px;
+}
+
+.avatar{font-size:3rem;margin-bottom:7px}
+
+.avatar-grid{
+  display:grid;
+  grid-template-columns:repeat(5,1fr);
+  gap:8px;
+  max-width:430px;
+  margin:10px auto;
+}
+
+.avatar-grid button{
+  border:3px solid var(--borda);
+  background:#fff;
+  border-radius:15px;
+  font-size:2.2rem;
+  padding:8px;
+}
+
+.avatar-grid button.selecionado{
+  border-color:var(--azul);
+  background:#eef0ff;
+}
+
+.campo{margin:12px 0}
+.campo label{
+  display:block;
+  font-weight:bold;
+  margin-bottom:5px;
+}
+
+.campo input,.campo select{
+  width:100%;
+  padding:12px;
+  border:2px solid var(--borda);
+  border-radius:12px;
+  background:#fafbff;
+}
+
+.linha-config{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+}
+
+.aviso{
+  text-align:center;
+  color:var(--cinza);
+  padding:10px;
+}
+
+.barra{
+  height:11px;
+  background:#e4e6ef;
+  border-radius:20px;
+  overflow:hidden;
+  margin:10px 0 16px;
+}
+
+.barra div{
+  width:0;
+  height:100%;
+  background:linear-gradient(90deg,var(--azul),#ed67a5);
+  transition:.3s;
+}
+
+.questao{text-align:center}
+
+.pergunta{
+  font-weight:900;
+  margin:20px 0;
+  font-size:clamp(1.7rem,6vw,2.8rem);
+  line-height:1.2;
+}
+
+.pergunta.problema{
+  font-size:clamp(1.15rem,3vw,1.7rem);
+  line-height:1.45;
+  font-weight:700;
+}
+
+.respostas{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:12px;
+  max-width:460px;
+  margin:auto;
+}
+
+.resposta{
+  border:3px solid var(--borda);
+  border-radius:15px;
+  background:#fff;
+  padding:18px;
+  font-size:1.3rem;
+  font-weight:bold;
+}
+
+.resposta.certa{background:#d9f9e3;border-color:var(--verde)}
+.resposta.errada{background:#ffe0e6;border-color:var(--vermelho)}
+
+.cronometro{
+  max-width:460px;
+  margin:8px auto;
+  text-align:center;
+  font-weight:bold;
+}
+
+.barra-tempo{
+  height:10px;
+  margin-top:6px;
+  border-radius:20px;
+  background:#e3e5ed;
+  overflow:hidden;
+}
+
+.barra-tempo div{
+  height:100%;
+  width:100%;
+  background:linear-gradient(90deg,var(--verde),var(--amarelo),var(--vermelho));
+  transition:width 1s linear;
+}
+
+.dica{
+  background:#fff7d1;
+  border:2px solid var(--amarelo);
+  border-radius:13px;
+  padding:12px;
+  margin:14px auto;
+  max-width:500px;
+}
+
+.feedback{
+  position:fixed;
+  z-index:20;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  background:#fff;
+  padding:26px 34px;
+  border-radius:24px;
+  text-align:center;
+  box-shadow:0 10px 50px #0004;
+  font-weight:bold;
+}
+
+.feedback span{
+  display:block;
+  font-size:3.5rem;
+  margin-bottom:8px;
+}
+
+.resultado{text-align:center}
+
+.medalha-grande{
+  display:block;
+  font-size:6rem;
+  margin:10px;
+}
+
+.ouro{color:#d29d00}
+.prata{color:#7d8793}
+.bronze{color:#a9652b}
+
+.perfil-resumo{
+  text-align:center;
+  padding:22px;
+  border-radius:22px;
+  background:linear-gradient(135deg,#5865d8,#8d5cf6);
+  color:#fff;
+  margin-bottom:18px;
+  box-shadow:0 10px 26px #5865d855;
+}
+
+.perfil-resumo .avatar{font-size:3.4rem;margin-bottom:4px}
+.perfil-resumo h2{color:#fff;margin-bottom:2px}
+
+.chips-resumo{
+  display:flex;
+  justify-content:center;
+  flex-wrap:wrap;
+  gap:8px;
+  margin-top:12px;
+}
+
+.chips-resumo span{
+  background:#ffffff26;
+  padding:7px 14px;
+  border-radius:30px;
+  font-weight:bold;
+  font-size:.88rem;
+}
+
+.card-materia{
+  border-radius:18px;
+  padding:16px 18px;
+  margin:12px 0;
+  color:#fff;
+  box-shadow:var(--sombra);
+  position:relative;
+  overflow:hidden;
+}
+
+.card-materia.adicao{background:linear-gradient(135deg,#20a65c,#69db8a)}
+.card-materia.subtracao{background:linear-gradient(135deg,#5865d8,#8d5cf6)}
+.card-materia.multiplicacao{background:linear-gradient(135deg,#f4883f,#ffb06f)}
+.card-materia.divisao{background:linear-gradient(135deg,#e967a5,#f4a9cd)}
+
+.card-materia .linha-topo{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  font-weight:bold;
+}
+
+.card-materia .linha-topo .icone-materia{font-size:1.6rem}
+.card-materia .porcentagem{font-size:1.3rem;font-weight:900}
+
+.card-materia .nivel{
+  font-size:.82rem;
+  opacity:.95;
+  margin-top:2px;
+}
+
+.card-materia .mini-barra{
+  height:9px;
+  background:#ffffff40;
+  border-radius:20px;
+  overflow:hidden;
+  margin-top:10px;
+}
+
+.card-materia .mini-barra div{
+  height:100%;
+  background:#fff;
+  border-radius:20px;
+  transition:width .5s ease;
+}
+
+.card-materia small{
+  display:block;
+  margin-top:6px;
+  opacity:.9;
+}
+
+.painel-historico{
+  border:2px solid var(--borda);
+  border-radius:16px;
+  padding:14px 16px;
+  margin:10px 0;
+  background:#fafbff;
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+
+.painel-historico .icone-medalha{
+  font-size:2.2rem;
+  flex-shrink:0;
+}
+
+.painel-historico .info b{display:block}
+.painel-historico .info small{color:var(--cinza)}
+
+.rodape{
+  text-align:center;
+  color:var(--cinza);
+  font-size:.82rem;
+  padding:20px 5px 10px;
+}
+
+.rodape strong{color:var(--azul)}
+
+@media(max-width:540px){
+  #app{padding:8px}
+  .cartao{padding:16px}
+  .linha-config{grid-template-columns:1fr}
+  .respostas{gap:8px}
+  .resposta{padding:14px;font-size:1.1rem}
+}
+</style>
+</head>
+
+<body>
+<div id="app">
+
+<header>
+  <div class="logo">🧮 Math Kids</div>
+  <div class="subtitulo">Aventura da Matemática</div>
+</header>
+
+<section id="inicio" class="tela ativa">
+  <div class="capa">
+    <div class="mascote">🦊</div>
+    <h1>Olá, pequeno matemático!</h1>
+    <p>Aprenda, pratique e conquiste novos mundos.</p>
+
+    <div class="faixa-recursos">
+      <span>➕ Adição</span>
+      <span>➖ Subtração</span>
+      <span>✖️ Multiplicação</span>
+      <span>➗ Divisão</span>
+      <span>🏅 Medalhas</span>
+      <span>⏱️ Desafios</span>
+    </div>
+  </div>
+
+  <div class="operacoes-capa">
+    <div class="titulo-operacoes-capa">
+      <span>🎯</span>
+      <div>
+        <h2>Escolha uma operação</h2>
+        <p>Toque em uma opção para começar a praticar</p>
+      </div>
+    </div>
+
+    <div class="grade-operacoes-capa">
+      <button class="operacao-capa adicao" onclick="iniciarPelaCapa('adicao')">
+        <span class="simbolo-operacao">＋</span>
+        <strong>Adição</strong>
+        <small>Juntar números</small>
+      </button>
+
+      <button class="operacao-capa subtracao" onclick="iniciarPelaCapa('subtracao')">
+        <span class="simbolo-operacao">−</span>
+        <strong>Subtração</strong>
+        <small>Retirar números</small>
+      </button>
+
+      <button class="operacao-capa multiplicacao" onclick="iniciarPelaCapa('multiplicacao')">
+        <span class="simbolo-operacao">×</span>
+        <strong>Multiplicação</strong>
+        <small>Repetir grupos</small>
+      </button>
+
+      <button class="operacao-capa divisao" onclick="iniciarPelaCapa('divisao')">
+        <span class="simbolo-operacao">÷</span>
+        <strong>Divisão</strong>
+        <small>Repartir igualmente</small>
+      </button>
+    </div>
+
+    <button class="botao-desafio-capa" onclick="iniciarPelaCapa('misturado')">
+      🎲 Desafio com as quatro operações
+    </button>
+  </div>
+
+  <div class="cartao">
+    <button class="botao" onclick="abrir('perfis')">🚀 Começar</button>
+    <button class="botao verde" onclick="continuar()">▶️ Continuar aventura</button>
+    <button class="botao" onclick="abrir('progresso')">🏆 Meu progresso</button>
+    <button class="botao amarelo" onclick="abrir('missoes')">🎯 Missões diárias</button>
+    <button class="botao contorno" onclick="abrir('sobre')">ℹ️ Sobre o aplicativo</button>
+  </div>
+</section>
+
+<section id="perfis" class="tela">
+  <div class="topo">
+    <button class="botao contorno pequeno" onclick="abrir('inicio')">← Voltar</button>
+    <h2>👤 Perfis</h2>
+    <button class="botao pequeno" onclick="abrirCadastro()">+ Novo</button>
+  </div>
+
+  <div id="listaPerfis" class="grade"></div>
+  <button id="btnTreino" class="botao verde" disabled onclick="abrir('operacoes')">
+    🎮 Escolher treino
+  </button>
+</section>
+
+<section id="cadastro" class="tela">
+  <div class="topo">
+    <button class="botao contorno pequeno" onclick="abrir('perfis')">← Voltar</button>
+    <h2>✨ Novo perfil</h2>
+  </div>
+
+  <div class="cartao">
+    <div class="campo">
+      <label>Nome ou apelido</label>
+      <input id="nome" maxlength="25" placeholder="Digite o nome">
+    </div>
+
+    <div class="campo">
+      <label>Ano escolar</label>
+      <select id="ano">
+        <option value="2">2º ano</option>
+        <option value="3">3º ano</option>
+        <option value="4">4º ano</option>
+        <option value="5">5º ano</option>
+      </select>
+    </div>
+
+    <b>Escolha um avatar</b>
+    <div id="avatares" class="avatar-grid"></div>
+
+    <h3>Dificuldade das operações</h3>
+
+    <div class="linha-config">
+      <div class="campo">
+        <label>➕ Adição</label>
+        <select id="adicao">
+          <option value="facil">Fácil</option>
+          <option value="medio">Médio</option>
+          <option value="dificil">Difícil</option>
+        </select>
+      </div>
+
+      <div class="campo">
+        <label>➖ Subtração</label>
+        <select id="subtracao">
+          <option value="facil">Fácil</option>
+          <option value="medio">Médio</option>
+          <option value="dificil">Difícil</option>
+        </select>
+      </div>
+
+      <div class="campo">
+        <label>✖️ Multiplicação</label>
+        <select id="multiplicacao">
+          <option value="facil">Fácil</option>
+          <option value="medio">Médio</option>
+          <option value="dificil">Difícil</option>
+        </select>
+      </div>
+
+      <div class="campo">
+        <label>➗ Divisão</label>
+        <select id="divisao">
+          <option value="facil">Fácil</option>
+          <option value="medio">Médio</option>
+          <option value="dificil">Difícil</option>
+        </select>
+      </div>
+    </div>
+
+    <button class="botao verde" onclick="criarPerfil()">✅ Criar perfil</button>
+  </div>
+</section>
+
+<section id="operacoes" class="tela">
+  <div class="topo">
+    <button class="botao contorno pequeno" onclick="abrir('mapa')">← Voltar</button>
+    <h2>🎯 Escolha o treino</h2>
+  </div>
+
+  <div class="cartao">
+    <div class="grade">
+      <div class="card-op" onclick="preparar('adicao')">
+        <span class="icone">➕</span><b>Adição</b>
+      </div>
+
+      <div class="card-op" onclick="preparar('subtracao')">
+        <span class="icone">➖</span><b>Subtração</b>
+      </div>
+
+      <div class="card-op" onclick="preparar('multiplicacao')">
+        <span class="icone">✖️</span><b>Multiplicação</b>
+      </div>
+
+      <div class="card-op" onclick="preparar('divisao')">
+        <span class="icone">➗</span><b>Divisão</b>
+      </div>
+
+      <div class="card-op" onclick="preparar('misturado')">
+        <span class="icone">🎲</span><b>Modo misturado</b>
+      </div>
+
+      <div class="card-op" onclick="abrirTabuadas()">
+        <span class="icone">📖</span><b>Tabuadas</b>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="configuracao" class="tela">
+  <div class="topo">
+    <button class="botao contorno pequeno" onclick="abrir('operacoes')">← Voltar</button>
+    <h2>⚙️ Configurar atividade</h2>
+  </div>
+
+  <div class="cartao">
+    <div class="campo">
+      <label>Quantidade de perguntas</label>
+      <select id="quantidade">
+        <option value="10">10 perguntas</option>
+        <option value="20" selected>20 perguntas</option>
+        <option value="30">30 perguntas</option>
+        <option value="40">40 perguntas</option>
+      </select>
+    </div>
+
+    <div class="campo">
+      <label>Tempo por pergunta</label>
+      <select id="tempo">
+        <option value="0">Sem tempo</option>
+        <option value="10">10 segundos</option>
+        <option value="20" selected>20 segundos</option>
+        <option value="30">30 segundos</option>
+      </select>
+    </div>
+
+    <div class="campo">
+      <label>Tipo de pergunta</label>
+      <select id="tipoPergunta">
+        <option value="variado">Variado</option>
+        <option value="conta">Somente contas</option>
+        <option value="completar">Completar lacunas</option>
+        <option value="problema">Problemas escritos</option>
+      </select>
+    </div>
+
+    <button class="botao verde" onclick="iniciar()">🚀 Começar atividade</button>
+  </div>
+</section>
+
+<section id="jogo" class="tela">
+  <div class="topo">
+    <button class="botao contorno pequeno" onclick="sairJogo()">← Sair</button>
+    <b id="contador"></b>
+    <span>⭐ <b id="estrelasJogo">0</b></span>
+  </div>
+
+  <div class="barra"><div id="progressoJogo"></div></div>
+
+  <div id="tempoArea" class="cronometro">
+    ⏱️ <span id="tempoTexto">--</span>
+    <div class="barra-tempo"><div id="barraTempo"></div></div>
+  </div>
+
+  <div class="cartao questao">
+    <div id="pergunta" class="pergunta"></div>
+    <div id="respostas" class="respostas"></div>
+    <div id="dica" class="dica" style="display:none"></div>
+    <button class="botao amarelo" onclick="mostrarDica()">💡 Dica</button>
+  </div>
+</section>
+
+<section id="resultado" class="tela">
+  <div class="topo">
+    <button class="botao contorno pequeno" onclick="abrir('mapa')">← Mapa</button>
+    <h2>🏆 Resultado</h2>
+  </div>
+
+  <div id="resultadoConteudo" class="cartao resultado"></div>
+</section>
+
+<section id="tabuadas" class="tela">
+  <div class="topo">
+    <button class="botao contorno pequeno" onclick="abrir('operacoes')">← Voltar</button>
+    <h2>📖 Tabuadas</h2>
+  </div>
+
+  <div id="listaTabuadas" class="grade"></div>
+</section>
+
+<section id="tabuada" class="tela">
+  <div class="topo">
+    <button class="botao contorno pequeno" onclick="abrir('tabuadas')">← Voltar</button>
+    <h2 id="tituloTabuada"></h2>
+  </div>
+
+  <div class="cartao">
+    <div id="tabelaTabuada"></div>
+    <button class="botao verde" onclick="prepararTabuada()">🎮 Praticar esta tabuada</button>
+  </div>
+</section>
+
+<section id="mapa" class="tela">
+  <div class="topo">
+    <button class="botao contorno pequeno" onclick="abrir('perfis')">← Perfis</button>
+    <span>⭐ <b id="estrelasMapa">0</b> · 🪙 <b id="moedasMapa">0</b></span>
+  </div>
+
+  <h2>🗺️ Mapa da aventura</h2>
+  <p id="nomeMapa" class="aviso"></p>
+  <div id="mundos" class="grade"></div>
+
+  <button class="botao" onclick="abrir('operacoes')">🎯 Escolher operação</button>
+</section>
+
+<section id="progresso" class="tela">
+  <div class="topo">
+    <button class="botao contorno pequeno" onclick="abrir('inicio')">← Voltar</button>
+    <h2>📊 Meu progresso</h2>
+  </div>
+
+  <div id="progressoConteudo"></div>
+</section>
+
+<section id="missoes" class="tela">
+  <div class="topo">
+    <button class="botao contorno pequeno" onclick="abrir('inicio')">← Voltar</button>
+    <h2>🎯 Missões</h2>
+  </div>
+
+  <div id="missoesConteudo" class="cartao"></div>
+</section>
+
+<section id="sobre" class="tela">
+  <div class="topo">
+    <button class="botao contorno pequeno" onclick="abrir('inicio')">← Voltar</button>
+    <h2>ℹ️ Sobre</h2>
+  </div>
+
+  <div class="cartao resultado">
+    <div class="medalha-grande">🧮</div>
+    <h2>Math Kids</h2>
+    <p>Aventura da Matemática</p>
+    <br>
+    <p>
+      Aplicativo educativo criado para ajudar crianças a aprender
+      matemática de forma divertida, interativa e estimulante.
+    </p>
+    <br>
+    <p><b>Idealizado, criado e desenvolvido por:</b></p>
+    <h2 style="color:var(--azul)">Fernando Crepalde</h2>
+    <p>Versão 5.1 · 2026</p>
+    <br>
+    <p>© 2026 Fernando Crepalde — Todos os direitos reservados.</p>
+  </div>
+</section>
+
+<footer class="rodape">
+  © 2026 Math Kids · Criado e desenvolvido por
+  <strong>Fernando Crepalde</strong>
+</footer>
+
+</div>
+
+<script>
+"use strict";
+
+const CHAVE="mathkids_v5";
+const AVATARES=["🦊","🐼","🐸","🦄","🐯","🐨","🐱","🚀","🐰","🐵"];
+const NOMES={
+  adicao:"Adição",
+  subtracao:"Subtração",
+  multiplicacao:"Multiplicação",
+  divisao:"Divisão"
+};
+const ICONES={
+  adicao:"➕",
+  subtracao:"➖",
+  multiplicacao:"✖️",
+  divisao:"➗"
+};
+
+let dados=JSON.parse(localStorage.getItem(CHAVE)||"null")||{
+  perfis:[],
+  ativo:null
+};
+
+let avatarEscolhido=AVATARES[0];
+let operacaoAtual="adicao";
+let tabuadaAtual=2;
+let jogo=null;
+let intervalo=null;
+
+function salvar(){
+  localStorage.setItem(CHAVE,JSON.stringify(dados));
+}
+
+function perfil(){
+  return dados.perfis.find(p=>p.id===dados.ativo);
+}
+
+function abrir(id){
+  pararTempo();
+  document.querySelectorAll(".tela").forEach(t=>t.classList.remove("ativa"));
+  document.getElementById(id).classList.add("ativa");
+
+  if(id==="perfis")mostrarPerfis();
+  if(id==="mapa")mostrarMapa();
+  if(id==="progresso")mostrarProgresso();
+  if(id==="missoes")mostrarMissoes();
+}
+
+function aleatorio(min,max){
+  return Math.floor(Math.random()*(max-min+1))+min;
+}
+
+function misturar(lista){
+  return lista
+    .map(v=>({v,ordem:Math.random()}))
+    .sort((a,b)=>a.ordem-b.ordem)
+    .map(o=>o.v);
+}
+
+function aviso(icone,texto){
+  const div=document.createElement("div");
+  div.className="feedback";
+  div.innerHTML=`<span>${icone}</span>${texto}`;
+  document.body.appendChild(div);
+  setTimeout(()=>div.remove(),1100);
+}
+
+/* PERFIS */
+
+function abrirCadastro(){
+  avatarEscolhido=AVATARES[0];
+
+  document.getElementById("avatares").innerHTML=AVATARES.map((a,i)=>`
+    <button class="${i===0?"selecionado":""}"
+      onclick="escolherAvatar('${a}',this)">${a}</button>
+  `).join("");
+
+  document.getElementById("nome").value="";
+  abrir("cadastro");
+}
+
+function escolherAvatar(avatar,botao){
+  avatarEscolhido=avatar;
+  document.querySelectorAll("#avatares button")
+    .forEach(b=>b.classList.remove("selecionado"));
+  botao.classList.add("selecionado");
+}
+
+function criarPerfil(){
+  const nome=document.getElementById("nome").value.trim();
+
+  if(!nome){
+    alert("Digite o nome do perfil.");
+    return;
+  }
+
+  const p={
+    id:Date.now(),
+    nome,
+    ano:document.getElementById("ano").value,
+    avatar:avatarEscolhido,
+    estrelas:0,
+    moedas:0,
+    perguntas:0,
+    acertos:0,
+    historico:[],
+    usadas:[],
+    missoes:{data:"",feitas:[],lista:[]},
+    operacoes:{
+      adicao:{dif:document.getElementById("adicao").value,total:0,acertos:0},
+      subtracao:{dif:document.getElementById("subtracao").value,total:0,acertos:0},
+      multiplicacao:{dif:document.getElementById("multiplicacao").value,total:0,acertos:0},
+      divisao:{dif:document.getElementById("divisao").value,total:0,acertos:0}
+    }
+  };
+
+  dados.perfis.push(p);
+  dados.ativo=p.id;
+  salvar();
+  aviso("🎉","Perfil criado!");
+  setTimeout(()=>abrir("perfis"),800);
+}
+
+function mostrarPerfis(){
+  const lista=document.getElementById("listaPerfis");
+  const botao=document.getElementById("btnTreino");
+
+  if(!dados.perfis.length){
+    lista.innerHTML=`<p class="aviso">Nenhum perfil criado.</p>`;
+    botao.disabled=true;
+    return;
+  }
+
+  lista.innerHTML=dados.perfis.map(p=>`
+    <div class="perfil ${p.id===dados.ativo?"selecionado":""}"
+      onclick="selecionarPerfil(${p.id})">
+      <div class="avatar">${p.avatar}</div>
+      <b>${p.nome}</b><br>
+      <small>${p.ano}º ano</small><br>
+      ⭐ ${p.estrelas}
+    </div>
+  `).join("");
+
+  botao.disabled=!dados.ativo;
+}
+
+function selecionarPerfil(id){
+  dados.ativo=id;
+  salvar();
+  mostrarPerfis();
+}
+
+function continuar(){
+  if(!dados.perfis.length){
+    abrirCadastro();
+    return;
+  }
+
+  if(!dados.ativo)dados.ativo=dados.perfis[0].id;
+  abrir("mapa");
+}
+
+/* CONFIGURAÇÃO */
+
+function preparar(op){
+  if(!perfil()){
+    alert("Crie ou escolha um perfil primeiro.");
+    abrir("perfis");
+    return;
+  }
+
+  operacaoAtual=op;
+  abrir("configuracao");
+}
+
+function iniciarPelaCapa(operacao){
+  if(!perfil()){
+    alert("Primeiro crie ou escolha um perfil.");
+    abrir("perfis");
+    return;
+  }
+
+  preparar(operacao);
+}
+
+function abrirTabuadas(){
+  document.getElementById("listaTabuadas").innerHTML=
+    Array.from({length:9},(_,i)=>i+2).map(n=>`
+      <div class="tabuada" onclick="verTabuada(${n})">
+        <span class="icone">${n}×</span>
+        <b>Tabuada do ${n}</b>
+      </div>
+    `).join("");
+
+  abrir("tabuadas");
+}
+
+function verTabuada(n){
+  tabuadaAtual=n;
+  document.getElementById("tituloTabuada").textContent=`📖 Tabuada do ${n}`;
+
+  let linhas="";
+  for(let i=1;i<=10;i++){
+    linhas+=`<p>${n} × ${i} = <b>${n*i}</b></p>`;
+  }
+
+  document.getElementById("tabelaTabuada").innerHTML=
+    `<h2>Tabuada do ${n}</h2>${linhas}`;
+
+  abrir("tabuada");
+}
+
+function prepararTabuada(){
+  operacaoAtual="tabuada";
+  abrir("configuracao");
+}
+
+/* LIMITES POR DIFICULDADE */
+
+function limites(op,dif){
+  const tabela={
+    facil:{
+      adicao:[1,15],subtracao:[1,15],
+      multiplicacao:[1,5],divisao:[1,5]
+    },
+    medio:{
+      adicao:[10,80],subtracao:[10,80],
+      multiplicacao:[2,10],divisao:[2,10]
+    },
+    dificil:{
+      adicao:[20,500],subtracao:[20,500],
+      multiplicacao:[3,12],divisao:[3,12]
+    }
+  };
+
+  return tabela[dif][op];
+}
+
+/*
+  GERADOR DE QUESTÕES.
+  Os números (a, b) e o resultado (res) são sempre
+  calculados com operadores reais do JavaScript antes
+  de montar o texto, garantindo que a conta exibida
+  seja sempre matematicamente correta.
+*/
+
+function novaQuestao(op,tipo){
+  let a,b,res,pergunta,dica;
+  let formato="conta";
+
+  if(op==="tabuada"){
+    a=tabuadaAtual;
+    b=aleatorio(1,10);
+    res=a*b;
+
+    if(tipo==="completar"){
+      if(Math.random()<0.5){
+        pergunta=`${a} × ? = ${res}`;
+        res=b;
+      }else{
+        pergunta=`? × ${b} = ${res}`;
+        res=a;
+      }
+      formato="completar";
+    }else{
+      pergunta=`${a} × ${b} = ?`;
+      dica=`Pense na tabuada do ${a}.`;
+    }
+
+    return finalizarQuestao("multiplicacao",formato,pergunta,res,dica);
+  }
+
+  const p=perfil();
+  const dif=p.operacoes[op].dif;
+  const [min,max]=limites(op,dif);
+
+  if(tipo==="problema"){
+    return gerarProblema(op);
+  }
+
+  if(op==="adicao"){
+    a=aleatorio(min,max);
+    b=aleatorio(min,max);
+    res=a+b;
+
+    if(tipo==="completar"){
+      formato="completar";
+      const total=a+b;
+      if(Math.random()<0.5){
+        pergunta=`${a} + ? = ${total}`;
+        res=b;
+      }else{
+        pergunta=`? + ${b} = ${total}`;
+        res=a;
+      }
+      dica=`Descubra qual número falta para chegar em ${total}.`;
+    }else{
+      pergunta=`${a} + ${b} = ?`;
+      dica=`Junte ${a} com mais ${b}.`;
+    }
+  }
+
+  if(op==="subtracao"){
+    a=aleatorio(min+2,max);
+    b=aleatorio(min,a);
+    res=a-b;
+
+    if(tipo==="completar"){
+      formato="completar";
+      const total=a-b;
+      if(Math.random()<0.5){
+        pergunta=`${a} − ? = ${total}`;
+        res=b;
+      }else{
+        pergunta=`? − ${b} = ${total}`;
+        res=a;
+      }
+      dica=`Pense em qual número completa a subtração.`;
+    }else{
+      pergunta=`${a} − ${b} = ?`;
+      dica=`Comece com ${a} e retire ${b}.`;
+    }
+  }
+
+  if(op==="multiplicacao"){
+    a=aleatorio(min,max);
+    b=aleatorio(1,10);
+    res=a*b;
+
+    if(tipo==="completar"){
+      formato="completar";
+      const total=a*b;
+      if(Math.random()<0.5){
+        pergunta=`${a} × ? = ${total}`;
+        res=b;
+      }else{
+        pergunta=`? × ${b} = ${total}`;
+        res=a;
+      }
+      dica=`Pense na tabuada para descobrir o número que falta.`;
+    }else{
+      pergunta=`${a} × ${b} = ?`;
+      dica=`Pense em ${a} grupos iguais de ${b}.`;
+    }
+  }
+
+  if(op==="divisao"){
+    b=aleatorio(Math.max(2,min),max);
+    res=aleatorio(1,12);
+    a=b*res;
+
+    if(tipo==="completar"){
+      formato="completar";
+      const resultadoOriginal=res;
+      if(Math.random()<0.5){
+        pergunta=`${a} ÷ ? = ${resultadoOriginal}`;
+        res=b;
+      }else{
+        pergunta=`${a} ÷ ${b} = ?`;
+        res=resultadoOriginal;
+      }
+      dica=`Pense em qual número deixa a divisão exata.`;
+    }else{
+      pergunta=`${a} ÷ ${b} = ?`;
+      dica=`Reparta ${a} igualmente em ${b} grupos.`;
+    }
+  }
+
+  return finalizarQuestao(op,formato,pergunta,res,dica);
+}
+
+function gerarProblema(op){
+  let pergunta,res;
+  const formato="problema";
+
+  if(op==="adicao"){
+    const inicio=aleatorio(2,15);
+    const ganhou=aleatorio(2,12);
+    res=inicio+ganhou;
+
+    pergunta=
+      `João tinha ${inicio} carrinhos e ganhou mais `+
+      `${ganhou}. Com quantos carrinhos ele ficou?`;
+  }
+
+  if(op==="subtracao"){
+    const inicio=aleatorio(5,20);
+    const perdeu=aleatorio(1,inicio-1);
+    res=inicio-perdeu;
+
+    pergunta=
+      `Maria tinha ${inicio} balas e comeu ${perdeu}. `+
+      `Com quantas balas ela ficou?`;
+  }
+
+  if(op==="multiplicacao"){
+    const grupos=aleatorio(2,8);
+    const itens=aleatorio(2,10);
+    res=grupos*itens;
+
+    pergunta=
+      `Há ${grupos} caixas com ${itens} lápis em cada uma. `+
+      `Quantos lápis há ao todo?`;
+  }
+
+  if(op==="divisao"){
+    const grupos=aleatorio(2,8);
+    const porGrupo=aleatorio(2,10);
+    const total=grupos*porGrupo;
+    res=porGrupo;
+
+    pergunta=
+      `${total} doces serão divididos igualmente entre `+
+      `${grupos} crianças. Quantos doces cada criança receberá?`;
+  }
+
+  const dica=`Leia com atenção e identifique a operação certa.`;
+
+  return finalizarQuestao(op,formato,pergunta,res,dica);
+}
+
+function finalizarQuestao(op,formato,pergunta,res,dica){
+  const alternativas=new Set([res]);
+
+  while(alternativas.size<4){
+    const baseErro=Math.max(2,Math.ceil(Math.abs(res)*0.3));
+    let erro=aleatorio(1,baseErro);
+    let alternativa=res+(Math.random()<0.5?-erro:erro);
+
+    if(alternativa<0)alternativa=Math.abs(alternativa);
+    if(alternativa!==res)alternativas.add(alternativa);
+  }
+
+  return{
+    chave:`${op}|${formato}|${pergunta}|${res}`,
+    operacao:op,
+    pergunta,
+    resposta:res,
+    dica,
+    formato,
+    alternativas:misturar([...alternativas])
+  };
+}
+
+/* INICIAR ATIVIDADE */
+
+function iniciar(){
+  const qtd=Number(document.getElementById("quantidade").value);
+  const tempo=Number(document.getElementById("tempo").value);
+  const tipoSelecionado=document.getElementById("tipoPergunta").value;
+
+  const p=perfil();
+  p.usadas=p.usadas||[];
+
+  const op=operacaoAtual;
+  let questoes=[];
+  let tentativas=0;
+
+  while(questoes.length<qtd && tentativas<qtd*40){
+    let escolha=op;
+
+    if(op==="misturado"){
+      escolha=["adicao","subtracao","multiplicacao","divisao"]
+        [questoes.length%4];
+    }
+
+    let tipoReal=tipoSelecionado;
+
+    if(tipoSelecionado==="variado"){
+      const sorteio=Math.random();
+      if(sorteio<0.40){
+        tipoReal="conta";
+      }else if(sorteio<0.70){
+        tipoReal="completar";
+      }else{
+        tipoReal="problema";
+      }
+    }
+
+    const q=novaQuestao(escolha,tipoReal);
+
+    if(!questoes.some(x=>x.chave===q.chave)){
+      questoes.push(q);
+      p.usadas.push(q.chave);
+    }
+
+    tentativas++;
+  }
+
+  jogo={
+    questoes,
+    indice:0,
+    acertos:0,
+    estrelas:0,
+    tempo,
+    tipo:op,
+    bloqueado:false
+  };
+
+  salvar();
+  abrir("jogo");
+  mostrarQuestao();
+}
+
+function mostrarQuestao(){
+  pararTempo();
+
+  const q=jogo.questoes[jogo.indice];
+
+  document.getElementById("contador").textContent=
+    `${jogo.indice+1} / ${jogo.questoes.length}`;
+
+  document.getElementById("progressoJogo").style.width=
+    `${jogo.indice/jogo.questoes.length*100}%`;
+
+  const areaPergunta=document.getElementById("pergunta");
+  areaPergunta.textContent=q.pergunta;
+  areaPergunta.classList.toggle("problema",q.formato==="problema");
+
+  document.getElementById("dica").style.display="none";
+
+  document.getElementById("respostas").innerHTML=
+    q.alternativas.map(n=>
+      `<button class="resposta" onclick="responder(${n},this)">${n}</button>`
+    ).join("");
+
+  iniciarTempo();
+}
+
+function iniciarTempo(){
+  if(jogo.tempo===0){
+    document.getElementById("tempoArea").style.display="none";
+    return;
+  }
+
+  document.getElementById("tempoArea").style.display="block";
+  let restante=jogo.tempo;
+
+  atualizarTempo(restante);
+
+  intervalo=setInterval(()=>{
+    restante--;
+    atualizarTempo(restante);
+
+    if(restante<=0){
+      pararTempo();
+      responder(null,null,true);
+    }
+  },1000);
+}
+
+function atualizarTempo(restante){
+  document.getElementById("tempoTexto").textContent=
+    `${restante} segundos`;
+
+  document.getElementById("barraTempo").style.width=
+    `${Math.max(0,restante/jogo.tempo*100)}%`;
+}
+
+function pararTempo(){
+  if(intervalo){
+    clearInterval(intervalo);
+    intervalo=null;
+  }
+}
+
+function responder(valor,botao,acabou=false){
+  if(jogo.bloqueado)return;
+
+  jogo.bloqueado=true;
+  pararTempo();
+
+  const q=jogo.questoes[jogo.indice];
+  const p=perfil();
+
+  p.perguntas++;
+
+  const podeRegistrarOperacao =
+    q.operacao &&
+    q.operacao!=="tabuada" &&
+    p.operacoes &&
+    p.operacoes[q.operacao];
+
+  if(podeRegistrarOperacao){
+    p.operacoes[q.operacao].total++;
+  }
+
+  if(!acabou && valor===q.resposta){
+    jogo.acertos++;
+    jogo.estrelas++;
+
+    p.acertos++;
+    p.estrelas++;
+    p.moedas+=5;
+
+    if(podeRegistrarOperacao){
+      p.operacoes[q.operacao].acertos++;
+    }
+
+    if(botao)botao.classList.add("certa");
+    aviso("🎉","Resposta correta!");
+  }else{
+    if(botao)botao.classList.add("errada");
+
+    aviso(
+      acabou?"⏰":"💪",
+      acabou?"Tempo esgotado":"Quase!"
+    );
+
+    document.querySelectorAll("#respostas .resposta").forEach(b=>{
+      if(Number(b.textContent)===q.resposta){
+        b.classList.add("certa");
+      }
+    });
+  }
+
+  salvar();
+
+  setTimeout(()=>{
+    jogo.indice++;
+
+    if(jogo.indice>=jogo.questoes.length){
+      finalizar();
+    }else{
+      jogo.bloqueado=false;
+      mostrarQuestao();
+    }
+  },1000);
+}
+
+function mostrarDica(){
+  const q=jogo.questoes[jogo.indice];
+  const d=document.getElementById("dica");
+  d.style.display="block";
+  d.textContent="💡 "+q.dica;
+}
+
+function medalha(nota){
+  if(nota>=9)return["🥇","ouro","Medalha de Ouro"];
+  if(nota>=7)return["🥈","prata","Medalha de Prata"];
+  if(nota>=5)return["🥉","bronze","Medalha de Bronze"];
+  return["🌱","","Continue praticando"];
+}
+
+function finalizar(){
+  const p=perfil();
+  const total=jogo.questoes.length;
+  const nota=Number((jogo.acertos/total*10).toFixed(1));
+  const [icone,classe,nome]=medalha(nota);
+
+  p.historico=p.historico||[];
+  p.historico.unshift({
+    data:new Date().toLocaleString("pt-BR"),
+    tipo:jogo.tipo,
+    total,
+    acertos:jogo.acertos,
+    nota,
+    medalha:nome,
+    icone
+  });
+
+  p.historico=p.historico.slice(0,20);
+
+  if(!p.missoes)p.missoes={data:"",feitas:[],lista:[]};
+
+  salvar();
+
+  document.getElementById("resultadoConteudo").innerHTML=`
+    <span class="medalha-grande ${classe}">${icone}</span>
+    <h2 class="${classe}">${nome}</h2>
+    <p><b>${jogo.acertos}</b> acertos de <b>${total}</b></p>
+    <p>Nota final: <b>${nota} / 10</b></p>
+    <p>⭐ Estrelas ganhas: ${jogo.estrelas}</p>
+    <p>🪙 Moedas ganhas: ${jogo.estrelas*5}</p>
+    <br>
+    <p>${nota>=7?
+      "Excelente trabalho! Você está evoluindo muito!":
+      "Cada tentativa ajuda você a aprender. Continue treinando!"}</p>
+    <button class="botao verde" onclick="abrir('mapa')">🗺️ Voltar ao mapa</button>
+    <button class="botao" onclick="abrir('operacoes')">🔁 Fazer outra atividade</button>
+  `;
+
+  abrir("resultado");
+}
+
+function sairJogo(){
+  if(confirm("Deseja sair desta atividade?")){
+    pararTempo();
+    abrir("mapa");
+  }
+}
+
+/* MAPA */
+
+function mostrarMapa(){
+  const p=perfil();
+  if(!p)return;
+
+  document.getElementById("nomeMapa").textContent=
+    `${p.avatar} ${p.nome} · ⭐ ${p.estrelas} · 🪙 ${p.moedas}`;
+
+  document.getElementById("mundos").innerHTML=[
+    ["🔢","Vila dos Números","adicao"],
+    ["➕","Floresta da Adição","adicao"],
+    ["➖","Montanha da Subtração","subtracao"],
+    ["✖️","Cidade da Multiplicação","multiplicacao"],
+    ["➗","Castelo da Divisão","divisao"],
+    ["👑","Reino Misturado","misturado"]
+  ].map((m,i)=>`
+    <div class="card-op" onclick="preparar('${m[2]}')">
+      <span class="icone">${m[0]}</span>
+      <b>Mundo ${i+1}</b><br>
+      <small>${m[1]}</small>
+    </div>
+  `).join("");
+}
+
+/* PROGRESSO */
+
+function nivelAprendizagem(total,acertos){
+  if(total===0)return"Ainda não praticado";
+
+  const p=Math.round(acertos/total*100);
+
+  if(p<50)return"Precisa praticar";
+  if(p<70)return"Em aprendizado";
+  if(p<85)return"Bom progresso";
+  return"Excelente domínio";
+}
+
+function mostrarProgresso(){
+  const p=perfil();
+  const area=document.getElementById("progressoConteudo");
+
+  if(!p){
+    area.innerHTML="<div class='cartao'><p class='aviso'>Crie um perfil primeiro.</p></div>";
+    return;
+  }
+
+  let html=`
+    <div class="perfil-resumo">
+      <div class="avatar">${p.avatar}</div>
+      <h2>${p.nome}</h2>
+      <p>${p.ano}º ano</p>
+
+      <div class="chips-resumo">
+        <span>📝 ${p.perguntas} perguntas</span>
+        <span>✅ ${p.acertos} acertos</span>
+        <span>⭐ ${p.estrelas}</span>
+        <span>🪙 ${p.moedas}</span>
+      </div>
+    </div>
+  `;
+
+  for(const op in p.operacoes){
+    const x=p.operacoes[op];
+    const porcentagem=x.total?
+      Math.round(x.acertos/x.total*100):0;
+
+    const nivel=nivelAprendizagem(x.total,x.acertos);
+
+    html+=`
+      <div class="card-materia ${op}">
+        <div class="linha-topo">
+          <span><span class="icone-materia">${ICONES[op]}</span> ${NOMES[op]}</span>
+          <span class="porcentagem">${porcentagem}%</span>
+        </div>
+        <div class="nivel">Nível: ${nivel} · Dificuldade escolhida: ${x.dif}</div>
+        <div class="mini-barra">
+          <div style="width:${porcentagem}%"></div>
+        </div>
+        <small>${x.acertos} acertos em ${x.total} perguntas</small>
+      </div>
+    `;
+  }
+
+  html+=`<div class="cartao">`;
+  html+=`<h3>📚 Histórico recente</h3>`;
+
+  if(!p.historico||!p.historico.length){
+    html+=`<p class="aviso">Nenhuma atividade concluída ainda.</p>`;
+  }else{
+    p.historico.slice(0,8).forEach(h=>{
+      html+=`
+        <div class="painel-historico">
+          <span class="icone-medalha">${h.icone||"🏅"}</span>
+          <div class="info">
+            <b>${h.medalha}</b>
+            <small>${h.data}</small>
+            <small>${h.acertos}/${h.total} acertos · Nota ${h.nota}</small>
+          </div>
+        </div>
+      `;
+    });
+  }
+
+  html+=`
+    <button class="botao vermelho" onclick="excluirPerfil()">
+      🗑️ Excluir perfil atual
+    </button>
+  </div>`;
+
+  area.innerHTML=html;
+}
+
+function excluirPerfil(){
+  const p=perfil();
+  if(!p)return;
+
+  if(confirm(`Excluir o perfil de ${p.nome} e todo o progresso?`)){
+    dados.perfis=dados.perfis.filter(x=>x.id!==p.id);
+    dados.ativo=dados.perfis[0]?.id||null;
+    salvar();
+    abrir("perfis");
+  }
+}
+
+/* MISSÕES */
+
+function mostrarMissoes(){
+  const p=perfil();
+
+  if(!p){
+    document.getElementById("missoesConteudo").innerHTML=
+      "<p class='aviso'>Crie um perfil primeiro.</p>";
+    return;
+  }
+
+  const hoje=new Date().toLocaleDateString("pt-BR");
+
+  if(!p.missoes||p.missoes.data!==hoje){
+    p.missoes={
+      data:hoje,
+      feitas:[],
+      lista:[
+        "Concluir uma atividade",
+        "Acertar pelo menos 7 perguntas",
+        "Usar uma dica durante o treino"
+      ]
+    };
+    salvar();
+  }
+
+  const lista=p.missoes.lista||[];
+  const feitas=p.missoes.feitas||[];
+
+  document.getElementById("missoesConteudo").innerHTML=`
+    <p class="aviso">Missões de hoje: ${hoje}</p>
+    ${lista.map((m,i)=>`
+      <div class="missao">
+        <span class="icone">${feitas.includes(i)?"✅":"🎯"}</span>
+        <b>${m}</b>
+        <p>${feitas.includes(i)?"Concluída":"Ainda não concluída"}</p>
+      </div>
+    `).join("")}
+  `;
+}
+
+/* COMPATIBILIDADE */
+
+function corrigir(){
+  dados.perfis.forEach(p=>{
+    p.historico=p.historico||[];
+    p.usadas=p.usadas||[];
+    p.missoes=p.missoes||{data:"",feitas:[],lista:[]};
+    p.perguntas=p.perguntas||0;
+    p.acertos=p.acertos||0;
+    p.estrelas=p.estrelas||0;
+    p.moedas=p.moedas||0;
+  });
+  salvar();
+}
+
+corrigir();
+mostrarPerfis();
+</script>
+</body>
+</html>
